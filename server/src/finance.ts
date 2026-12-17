@@ -132,7 +132,7 @@ export function computeInsights(userId: number): Insight[] {
   if (top && top.share > 0.08 && !top.estimated) out.push({ id: 'top-cat', mood: 'thinking', title: `${top.category} is your top flexible spend`, body: `${inr(top.amount)} this month — ${Math.round(top.share * 100)}% of everything you spent.`, action: { label: 'Ask Nemo why', route: '/chat?q=Where am I spending most?' } });
   const subs = s.byCategory.find(c => c.category === 'Subscriptions');
   if (subs && subs.amount > 0 && !subs.estimated) out.push({ id: 'subs', mood: 'thinking', title: 'Subscription check', body: `${inr(subs.amount)} went to subscriptions this month. That's ${inr(subs.amount * 12)} a year — worth a quick review?` });
-  if (s.savingsRate !== null) {
+  if (s.savingsRate !== null && (s.hasTransactions || s.expenseIsEstimate)) {
     if (s.savingsRate >= 0.3) out.push({ id: 'save-good', mood: 'celebrate', title: `Saving ${Math.round(s.savingsRate * 100)}% so far`, body: `You're keeping ${inr(s.left)} of ${inr(s.income)}${s.incomeIsEstimate ? ' (estimated income)' : ''}. That's a great rhythm!` });
     else if (s.savingsRate < 0.1 && s.hasTransactions) out.push({ id: 'save-low', mood: 'worried', title: 'Savings are running thin', body: s.left < 0 ? `You've spent ${inr(-s.left)} more than you earned this month.` : `Only ${inr(s.left)} left from this month's income. Aim for at least 20%.` });
   }

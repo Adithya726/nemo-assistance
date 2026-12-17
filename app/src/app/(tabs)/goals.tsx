@@ -76,7 +76,7 @@ function GoalsList() {
                     </Animated.View>
                   );
                 })}
-                <Button title="New goal" icon="＋" variant="secondary" onPress={() => setAdding(true)} />
+                <Button title="New goal" icon="+" variant="secondary" onPress={() => setAdding(true)} />
               </>)}
       </ScrollView>
       <GoalEditor visible={adding || !!editing} goal={editing} onClose={() => { setAdding(false); setEditing(null); }} />
@@ -152,7 +152,7 @@ function BudgetsList() {
                     <Card onPress={() => setEditing(b)}><BudgetLine b={b} /></Card>
                   </Animated.View>
                 ))}
-                <Button title="Add budget" icon="＋" variant="secondary" onPress={() => setAdding(true)} />
+                <Button title="Add budget" icon="+" variant="secondary" onPress={() => setAdding(true)} />
               </>)}
       </ScrollView>
       <BudgetEditor visible={adding || !!editing} budget={editing} existing={budgets.map(b => b.category)} onClose={() => { setAdding(false); setEditing(null); }} />

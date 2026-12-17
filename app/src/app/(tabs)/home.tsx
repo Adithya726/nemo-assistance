@@ -28,7 +28,7 @@ export default function Home() {
               <T size={14} color={colors.sub} weight="semibold">{greeting()},</T>
               <T size={28} weight="extrabold">{name} 👋</T>
             </View>
-            <Press onPress={() => setAdding(true)} accessibilityLabel="Add transaction" style={[{ width: 48, height: 48, borderRadius: 24, backgroundColor: colors.navy, alignItems: 'center', justifyContent: 'center' }, shadow(2)]}><T size={24} color="#fff" weight="bold">＋</T></Press>
+            <Press onPress={() => setAdding(true)} accessibilityLabel="Add transaction" style={[{ width: 48, height: 48, borderRadius: 24, backgroundColor: colors.navy, alignItems: 'center', justifyContent: 'center' }, shadow(2)]}><T size={24} color="#fff" weight="bold">+</T></Press>
           </Animated.View>
 
           {loading && !data ? <HomeSkeleton /> : error && !data ? <ErrorState message={error} onRetry={reload} /> : s ? (
@@ -50,7 +50,7 @@ export default function Home() {
                 <Goals s={s} />
                 <SectionTitle title="Recent" action="See all" onAction={() => router.push('/money')} />
                 {s.recent.length ? s.recent.slice(0, 5).map((t, i) => <Animated.View key={t.id} entering={FadeInDown.delay(i * 50)}><TxRow t={t} onPress={() => setEditing(t)} /></Animated.View>)
-                  : <Card><T color={colors.sub}>No transactions yet. Tap ＋ to add one.</T></Card>}
+                  : <Card><T color={colors.sub}>No transactions yet. Tap + to add one.</T></Card>}
               </>)}
             </>
           ) : null}

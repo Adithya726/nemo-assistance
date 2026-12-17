@@ -20,13 +20,15 @@ const ICONS: Record<string, { icon: string; label: string }> = {
 function TabItem({ focused, name, onPress }: { focused: boolean; name: string; onPress: () => void }) {
   const st = useAnimatedStyle(() => ({ transform: [{ translateY: withSpring(focused ? -2 : 0) }, { scale: withSpring(focused ? 1.12 : 1) }], opacity: withSpring(focused ? 1 : 0.55) }));
   return (
-    <Press onPress={onPress} haptics="select" style={{ flex: 1, alignItems: 'center', justifyContent: 'center', height: 62 }} accessibilityLabel={ICONS[name].label}>
+    <View style={{ flex: 1 }}>
+    <Press onPress={onPress} haptics="select" style={{ alignItems: 'center', justifyContent: 'center', height: 62 }} accessibilityLabel={ICONS[name].label}>
       <Animated.View style={[{ alignItems: 'center' }, st]}>
         <T size={21}>{ICONS[name].icon}</T>
         <T size={11} weight={focused ? 'extrabold' : 'semibold'} color={focused ? colors.text : colors.sub} style={{ marginTop: 2 }}>{ICONS[name].label}</T>
       </Animated.View>
       {focused && <View style={{ position: 'absolute', bottom: 5, width: 5, height: 5, borderRadius: 3, backgroundColor: colors.mintDeep }} />}
     </Press>
+    </View>
   );
 }
 

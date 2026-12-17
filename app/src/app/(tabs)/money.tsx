@@ -64,9 +64,9 @@ export default function Money() {
                 ))}
         </View>
       </ScrollView>
-      <Press onPress={() => setAdding(true)} haptics="medium" accessibilityLabel="Add transaction" style={[{ position: 'absolute', right: 20, bottom: 112, width: 60, height: 60, borderRadius: 30, backgroundColor: colors.mintDeep, alignItems: 'center', justifyContent: 'center' }, shadow(3)]}>
-        <T size={30} color="#fff" weight="bold">＋</T>
-      </Press>
+      <View style={{ position: 'absolute', right: 20, bottom: 112 }}><Press onPress={() => setAdding(true)} haptics="medium" accessibilityLabel="Add transaction" style={[{ width: 60, height: 60, borderRadius: 30, backgroundColor: colors.mintDeep, alignItems: 'center', justifyContent: 'center' }, shadow(3)]}>
+        <T size={30} color="#fff" weight="bold">+</T>
+      </Press></View>
       <TxEditor visible={adding || !!editing} tx={editing} defaultType={type === 'income' ? 'income' : 'expense'} onClose={() => { setAdding(false); setEditing(null); }} />
     </SafeAreaView>
   );
