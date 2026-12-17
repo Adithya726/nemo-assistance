@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: nemo-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm ci && npm run build && npm run seed:prod
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.0-flash
+      - key: DB_PATH
+        value: /var/data/nemo.db
+    disk:
+      name: nemo-data
+      mountPath: /var/data
+      sizeGB: 1
