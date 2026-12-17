@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { api } from '../../lib/api';
+import { syncSchedules, NotifPrefs } from '../../lib/notifications';
 import { View } from 'react-native';
 import { Redirect, Tabs } from 'expo-router';
 import type { BottomTabBarProps } from 'expo-router/build/layouts/Tabs';
@@ -58,6 +60,10 @@ function TabBar({ state, navigateToTab }: BottomTabBarProps) {
 
 export default function TabsLayout() {
   const { user, ready } = useAuth();
+  useEffect(() => {
+    if (!user) return;
+    api<{ prefs: NotifPrefs }>('/notifications/prefs').then(r => syncSchedules(r.prefs)).catch(() => {});
+  }, [user?.id]);
   if (ready && !user) return <Redirect href="/auth" />;
   return (
     <Tabs tabBar={p => <TabBar {...p} />} screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: colors.bg } } as any}>
