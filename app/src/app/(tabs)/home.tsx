@@ -5,7 +5,7 @@ import Animated, { FadeInDown, FadeInRight } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { GazeArea, Nemo } from '../../components/Nemo';
 import { Card, Donut, EmptyState, ErrorState, GradientCard, Press, ProgressBar, Ring, SectionTitle, Skeleton, T, Tag } from '../../components/ui';
-import { TxEditor, TxRow } from '../../components/Tx';
+import { BudgetLine, TxEditor, TxRow } from '../../components/Tx';
 import { Insight, Summary, Tx } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import { useApi } from '../../lib/useApi';
@@ -158,21 +158,6 @@ function Trend({ s }: { s: Summary }) {
         <T size={12} weight="semibold" color={colors.sub}><T size={12} color={colors.coral}>●</T> Expenses</T>
       </View>
     </Card>
-  );
-}
-
-export function BudgetLine({ b }: { b: Summary['budgets'][number] }) {
-  const pct = b.percent;
-  const color = pct >= 1 ? colors.danger : pct >= 0.8 ? colors.coral : pct >= 0.6 ? colors.gold : colors.mintDeep;
-  return (
-    <View style={{ gap: 6 }}>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-        <T weight="bold">{catMeta(b.category).icon} {b.category === 'overall' ? 'Monthly total' : b.category}</T>
-        <T size={13} weight="semibold" color={pct >= 0.8 ? colors.coral : colors.sub}>{inr(b.spent)} / {inr(b.amount)}</T>
-      </View>
-      <ProgressBar value={pct} color={color} />
-      {pct >= 0.8 && <T size={12} weight="bold" color={colors.coral}>{pct >= 1 ? `Over by ${inr(-b.remaining)}` : `${Math.round(pct * 100)}% used — ${inr(b.remaining)} left`}</T>}
-    </View>
   );
 }
 

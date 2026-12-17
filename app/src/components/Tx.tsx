@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Platform, View } from 'react-native';
-import { api, Tx } from '../lib/api';
+import { api, Budget, Tx } from '../lib/api';
 import { dataChanged } from '../lib/auth';
 import { haptic } from '../lib/haptics';
 import { handleBudgetAlerts } from '../lib/notifications';
-import { colors, dateLabel, EXPENSE_CATEGORIES, INCOME_CATEGORIES, inr, parseAmount, today } from '../lib/theme';
-import { Button, Card, CatIcon, Chip, Input, Segmented, Sheet, T, toast } from './ui';
+import { catMeta, colors, dateLabel, EXPENSE_CATEGORIES, INCOME_CATEGORIES, inr, parseAmount, today } from '../lib/theme';
+import { Button, Card, CatIcon, Chip, Input, ProgressBar, Segmented, Sheet, T, toast } from './ui';
 
 export function TxRow({ t, onPress }: { t: Tx; onPress?: () => void }) {
   return (
@@ -82,3 +82,19 @@ export function TxEditor({ visible, onClose, tx, defaultType = 'expense' }: { vi
     </Sheet>
   );
 }
+
+export function BudgetLine({ b }: { b: Budget }) {
+  const pct = b.percent;
+  const color = pct >= 1 ? colors.danger : pct >= 0.8 ? colors.coral : pct >= 0.6 ? colors.gold : colors.mintDeep;
+  return (
+    <View style={{ gap: 6 }}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+        <T weight="bold">{catMeta(b.category).icon} {b.category === 'overall' ? 'Monthly total' : b.category}</T>
+        <T size={13} weight="semibold" color={pct >= 0.8 ? colors.coral : colors.sub}>{inr(b.spent)} / {inr(b.amount)}</T>
+      </View>
+      <ProgressBar value={pct} color={color} />
+      {pct >= 0.8 && <T size={12} weight="bold" color={colors.coral}>{pct >= 1 ? `Over by ${inr(-b.remaining)}` : `${Math.round(pct * 100)}% used — ${inr(b.remaining)} left`}</T>}
+    </View>
+  );
+}
+

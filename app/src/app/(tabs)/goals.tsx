@@ -10,7 +10,7 @@ import { dataChanged } from '../../lib/auth';
 import { haptic } from '../../lib/haptics';
 import { useApi } from '../../lib/useApi';
 import { colors, EXPENSE_CATEGORIES, inr, parseAmount } from '../../lib/theme';
-import { BudgetLine } from './home';
+import { BudgetLine } from '../../components/Tx';
 
 const EMOJIS = ['🎯', '🛟', '🏖️', '💻', '📱', '🏠', '🚗', '🎓', '💍', '🎁', '📈', '✈️'];
 
